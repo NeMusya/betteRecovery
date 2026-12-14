@@ -3,7 +3,7 @@
 A fast, multi-threaded drop-in replacement for OpenCore's `macrecovery.py`.
 
 ## Why BetteRecovery?
-Apple's recovery servers (`https://apple.com`) aggressively throttle single HTTP connections. Because the stock `macrecovery.py` downloads files sequentially on a single thread, downloads often crawl at ~150 KB/s regardless of your actual internet speed.
+Apple's recovery servers (`osrecovery.apple.com`) aggressively throttle single HTTP connections. Because the stock `macrecovery.py` downloads files sequentially on a single thread, downloads often crawl at ~150 KB/s regardless of your actual internet speed.
 
 **BetteRecovery.py** solves this by splitting large downloads into parallel HTTP `Range` requests across 16 concurrent threads, saturating your full bandwidth with zero external dependencies.
 
@@ -30,7 +30,7 @@ Requires **Python 3.6+**. Run it just like `macrecovery.py`:
 | **macOS Monterey (12)** | `python3 BetteRecovery.py -b Mac-FFE5EF870D7BA81A -m 00000000000000000 download` |
 | **macOS Big Sur (11)** | `python3 BetteRecovery.py -b Mac-42FD25EABCABB274 -m 00000000000000000 download` |
 
-For a full list of Board IDs and MLBs, see the [Dortania OpenCore Install Guide](https://github.io).
+For a full list of Board IDs and MLBs, see the [Dortania OpenCore Install Guide](https://dortania.github.io/OpenCore-Install-Guide/).
 
 ## Credits & License
 - **Original Author:** [vit9696](https://github.com/vit9696) & [Acidanthera](https://github.com/acidanthera) (`macrecovery.py` from OpenCorePkg)
